@@ -47,3 +47,11 @@ desktop.ini
 # Données : versionnées par DVC (voir Data.dvc), stockées sur DagsHub
 # ---------------------------------------------------------------
 /Data
+
+# ---------------------------------------------------------------
+# Manuscrit du livre (travail d'auteur, hors dépôt de code)
+# ---------------------------------------------------------------
+Livre/
+
+# Livre Docker (même règle que Livre/)
+Livre_Docker/

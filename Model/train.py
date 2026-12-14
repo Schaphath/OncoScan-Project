@@ -224,7 +224,9 @@ def build_figures(results_df, cm, y_test, proba_raw, proba_final, best_pipeline,
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.barh(
         results_df["Model"], results_df["Recall"], xerr=results_df["Recall_std"],
-        color=plt.cm.RdYlGn(results_df["Recall"]), edgecolor="black", capsize=4
+        # Copie : la palette multiplie son entrée par 256 sur place (matplotlib 3.10),
+        # ce qui faussait la colonne Recall, la figure et les métriques MLflow cv_*_recall.
+        color=plt.cm.RdYlGn(results_df["Recall"].to_numpy(copy=True)), edgecolor="black", capsize=4
         )
     
     for i, recall in enumerate(results_df["Recall"]):

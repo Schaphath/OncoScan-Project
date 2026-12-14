@@ -22,6 +22,14 @@ x-hardening: &hardening
   security_opt:
     - no-new-privileges:true
 
+# Système de fichiers en lecture seule (seul /tmp, en mémoire, reste inscriptible)
+# et nombre de processus plafonné. La limite de mémoire est fixée service par service.
+x-locked: &locked
+  read_only: true
+  tmpfs:
+    - /tmp
+  pids_limit: 100
+
 # Lecture seule conseillée : voir Monitoring/sql/readonly_user.sql
 # (par défaut, l'utilisateur principal de la base est réutilisé)
 x-monitoring-db: &monitoring-db
@@ -54,7 +62,8 @@ services:
       - api
 
   evidently:
-    <<: [*logging, *hardening]
+    <<: [*logging, *hardening, *locked]
+    mem_limit: 1g # environ 290 Mo mesurés au repos ; marge pour le calcul des rapports
     # En dev l'image est construite sur place ; en prod elle est publiée sur Docker Hub par la CI
     build:
       context: ./Monitoring/evidently

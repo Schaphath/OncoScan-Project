@@ -18,6 +18,14 @@ x-hardening: &hardening
   security_opt:
     - no-new-privileges:true
 
+# Système de fichiers en lecture seule (seul /tmp, en mémoire, reste inscriptible)
+# et nombre de processus plafonné. La limite de mémoire est fixée service par service.
+x-locked: &locked
+  read_only: true
+  tmpfs:
+    - /tmp
+  pids_limit: 100
+
 services:
   postgres:
     <<: *logging
@@ -40,7 +48,8 @@ services:
       - db-net
 
   api:
-    <<: [*logging, *hardening]
+    <<: [*logging, *hardening, *locked]
+    mem_limit: 512m # environ 170 Mo mesurés au repos
     image: ${DOCKERHUB_USER:?DOCKERHUB_USER must be set}/oncoscan-api:${VERSION:?VERSION must be set}
     pull_policy: always # toujours prendre la version publiée, jamais une image locale
     container_name: oncoscan-api
@@ -54,7 +63,8 @@ services:
       - internal-net
 
   interface:
-    <<: [*logging, *hardening]
+    <<: [*logging, *hardening, *locked]
+    mem_limit: 512m # environ 70 Mo mesurés au repos
     image: ${DOCKERHUB_USER:?DOCKERHUB_USER must be set}/oncoscan-app:${VERSION:?VERSION must be set}
     pull_policy: always
     container_name: oncoscan-app

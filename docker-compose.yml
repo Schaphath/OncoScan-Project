@@ -20,6 +20,14 @@ x-hardening: &hardening
   security_opt:
     - no-new-privileges:true
 
+# Système de fichiers en lecture seule (seul /tmp, en mémoire, reste inscriptible)
+# et nombre de processus plafonné. La limite de mémoire est fixée service par service.
+x-locked: &locked
+  read_only: true
+  tmpfs:
+    - /tmp
+  pids_limit: 100
+
 services:
   postgres:
     <<: *logging
@@ -43,7 +51,8 @@ services:
       - db-net
 
   api:
-    <<: [*logging, *hardening]
+    <<: [*logging, *hardening, *locked]
+    mem_limit: 512m # environ 170 Mo mesurés au repos
     build:
       context: .
       dockerfile: ./Api/Dockerfile
@@ -62,7 +71,8 @@ services:
       - internal-net # L'API n'a pas besoin de la base de données
 
   interface:
-    <<: [*logging, *hardening]
+    <<: [*logging, *hardening, *locked]
+    mem_limit: 512m # environ 70 Mo mesurés au repos
     build:
       context: .
       dockerfile: ./Interface/Dockerfile
@@ -83,6 +93,11 @@ services:
       APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Paris}
       MODEL_NAME: ${MODEL_NAME:-Régression logistique calibrée}
     # Healthcheck défini dans Interface/Dockerfile
+    # docker compose watch : reconstruit et relance l'interface à chaque modification de son code
+    develop:
+      watch:
+        - action: rebuild
+          path: ./Interface
     depends_on:
       postgres:
         condition: service_healthy

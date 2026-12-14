@@ -41,3 +41,10 @@ docker-compose*.yml
 Save_models/*
 !Save_models/oncoscan_pipeline.joblib
 !Save_models/oncoscan_pipeline.json
+
+# Dossiers et fichiers locaux, ignorés par Git mais pas par Docker sans ces lignes
+Livre/
+Livre_Docker/
+README_files/
+README.html
+*.docx

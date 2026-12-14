@@ -215,8 +215,10 @@ jobs:
               ;;
           esac
 
+          # Mêmes restrictions que dans les fichiers Compose (lecture seule, processus plafonnés)
           docker run -d --name smoke \
             --cap-drop ALL --security-opt no-new-privileges:true \
+            --read-only --tmpfs /tmp --pids-limit 100 --memory 1g \
             --health-interval 5s \
             "${ARGS[@]}" "$IMAGE_REF"
 
