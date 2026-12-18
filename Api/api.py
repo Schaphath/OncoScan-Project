@@ -6,6 +6,8 @@ Charge le pipeline scikit-learn au démarrage et expose :
     GET  /model    fiche du modèle servi (métriques, seuil, date d'entraînement)
     POST /predict  prédiction, protégée par la clé API (en-tête X-API-Key)
     GET  /metrics  métriques Prometheus
+    
+    docker run -d --name oncoscan-api -p 127.0.0.1:8000:8000 -e API_KEY=une-cle-secrete schaphath/oncoscan-api:2.3.0
 """
 
 import json

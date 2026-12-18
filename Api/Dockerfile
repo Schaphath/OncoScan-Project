@@ -29,7 +29,7 @@ RUN pip install -r requirements_api.txt
 #-----------------#
 FROM python:3.12.12-slim-bookworm AS runtime
 
-# Version passée au build (docker compose build ou --build-arg VERSION=...)
+# Version passée au build (docker compose build ou --build-arg VERSION=2.3.0)
 ARG VERSION=dev
 
 LABEL org.opencontainers.image.title="oncoscan-api" \
