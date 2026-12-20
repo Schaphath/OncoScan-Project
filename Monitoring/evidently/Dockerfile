@@ -2,7 +2,7 @@
 # Job de monitoring du modèle : drift (Evidently) + performance réelle (feedback médecins).
 # Même structure que Api/Dockerfile : build dans un venv, image finale sans outils de build.
 
-FROM python:3.12.12-slim-bookworm AS builder
+FROM python:3.12.15-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -20,7 +20,7 @@ COPY requirements_evidently.txt .
 RUN pip install -r requirements_evidently.txt
 
 
-FROM python:3.12.12-slim-bookworm AS runtime
+FROM python:3.12.15-slim-bookworm AS runtime
 
 ARG VERSION=dev
 
